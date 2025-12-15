@@ -1,23 +1,21 @@
 {
   "site": {
-    "title": "Commerceplate",
-    "base_url": "https://tf-commerceplate.netlify.app/",
+    "title": "efoods market",
+    "base_url": "https://efoods-market.com/",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/images/favicon.png",
     "logo": "/images/logo.png",
     "logo_darkmode": "/images/logo-darkmode.png",
-    "logo_width": "150",
-    "logo_height": "27",
-    "logo_text": "Commerceplate"
+    "logo_width": "170",
+    "logo_height": "55",
+    "logo_text": "efoods market"
   },
-
   "announcement": {
-    "enable": true,
-    "content": "<span class='text-center block'>♥️ Loving Commerceplate? <a class='underline' href='https://github.com/zeon-studio/commerceplate' target='_blank' rel='noopener'>Please ⭐️ on Github</a></span>",
+    "enable": false,
+    "content": "<span class='text-center block'>🛒 Bienvenue sur efoods market - Économisez sur vos courses grâce aux achats groupés!</span>",
     "expire_days": 7
   },
-
   "settings": {
     "search": true,
     "account": true,
@@ -29,32 +27,27 @@
     "summary_length": 200,
     "blog_folder": "blog"
   },
-
   "params": {
     "contact_form_action": "#",
-    "copyright": "Designed And Developed by [Zeon Studio](https://zeon.studio)"
+    "copyright": "© 2025 efoodsmarket - Tous droits réservés"
   },
-
   "navigation_button": {
     "enable": false,
     "label": "Get Started",
     "link": "https://github.com/zeon-studio/commerceplate"
   },
-
   "google_tag_manager": {
     "enable": false,
     "gtm_id": "GTM-XXXXXX"
   },
-
   "metadata": {
-    "meta_author": "Zeon Studio",
+    "meta_author": "efoodsmarket",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Shopify Storefront Boilerplate"
+    "meta_description": "Plateforme d'achats groupés de produits alimentaires au Cameroun"
   },
-
   "shopify": {
-    "currencySymbol": "৳",
-    "currencyCode": "BDT",
+    "currencySymbol": "FCFA",
+    "currencyCode": "XAF",
     "collections": {
       "hero_slider": "hidden-homepage-carousel",
       "featured_products": "featured-products"

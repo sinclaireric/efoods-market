@@ -7,15 +7,15 @@ draft: false
 
 #Contact Options
 contact_meta:
-  - name: "Address"
-    contact: "123 Main Street, Anytown, </br> CA 12345 - USA"
+  - name: "Adresse"
+    contact: "Nsam escale, Yaoundé </br> Cameroun"
 
   - name: "Email"
-    contact: "yourmail@domain.com </br> support@roadthemes.com"
+    contact: "contact@efoods-market.com </br> support@efoods-market.com"
 
-  - name: "Phone"
-    contact: "Mobile: (08) 123 456 789 </br> Hotline: 1009 678 456"
+  - name: "Téléphone"
+    contact: "Mobile: +237 695 052 006 </br> Hotline: +237 695 052 006"
 
-  - name: "Shop Time"
-    contact: "Available at 10am-8pm </br>"
+  - name: "Horaires"
+    contact: "Disponible de 8h à 18h </br> Lundi à Vendredi"
 ---

@@ -53,13 +53,13 @@ function SortFilterItem({ item }: { item: SortFilterItemType }) {
 
   return (
     <li
-      className="flex text-sm text-text-dark hover:bg-dark/50 hover:text-white"
+      className="flex text-sm text-text-dark dark:text-darkmode-text-dark hover:bg-primary/10 dark:hover:bg-primary/20"
       key={item.title}
     >
       <DynamicTag
         prefetch={!active ? false : undefined}
         href={href}
-        className={`w-full pl-4 py-2 ${active ? "bg-dark text-white" : ""}`}
+        className={`w-full pl-4 py-2 transition-colors ${active ? "bg-primary text-white font-semibold" : ""}`}
       >
         {item.title}
       </DynamicTag>

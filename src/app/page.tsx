@@ -1,14 +1,13 @@
-export const dynamic = "force-dynamic";
-
-import CollectionsSlider from "@/components/CollectionsSlider";
-import HeroSlider from "@/components/HeroSlider";
-import SkeletonCategory from "@/components/loadings/skeleton/SkeletonCategory";
-import SkeletonFeaturedProducts from "@/components/loadings/skeleton/SkeletonFeaturedProducts";
+import { getDeals } from "@/lib/supabase";
+import DealCard from "@/layouts/components/DealCard";
+import DeliverySteps from "@/layouts/components/DeliverySteps";
+import AboutSection from "@/layouts/components/AboutSection";
+import ShopsAndDistinctions from "@/layouts/components/ShopsAndDistinctions";
+import HeroSlider from "@/layouts/components/HeroSlider";
 import config from "@/config/config.json";
 import { getListPage } from "@/lib/contentParser";
-import { getCollectionProducts, getCollections } from "@/lib/shopify";
+import { getCollectionProducts } from "@/lib/shopify";
 import CallToAction from "@/partials/CallToAction";
-import FeaturedProducts from "@/partials/FeaturedProducts";
 import SeoMeta from "@/partials/SeoMeta";
 import { Suspense } from "react";
 
@@ -22,17 +21,26 @@ const ShowHeroSlider = async () => {
   return <HeroSlider products={products} />;
 };
 
-const ShowCollections = async () => {
-  const collections = await getCollections();
-  return <CollectionsSlider collections={collections} />;
-};
+const ShowDeals = async () => {
+  const deals = await getDeals();
 
-const ShowFeaturedProducts = async () => {
-  const { pageInfo, products } = await getCollectionProducts({
-    collection: collections.featured_products,
-    reverse: false,
-  });
-  return <FeaturedProducts products={products} />;
+  if (!deals || deals.length === 0) {
+    return (
+      <div className="text-center py-10">
+        <p className="text-lg text-gray-500">No active deals at the moment. Check back soon!</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="row">
+      {deals.map((deal) => (
+        <div key={deal.id} className="col-12 md:col-6 lg:col-3 mb-6">
+          <DealCard deal={deal} />
+        </div>
+      ))}
+    </div>
+  );
 };
 
 const Home = () => {
@@ -51,31 +59,33 @@ const Home = () => {
         </div>
       </section>
 
-      {/* category section  */}
+      {/* Active Deals Section */}
       <section className="section">
         <div className="container">
           <div className="text-center mb-6 md:mb-14">
-            <h2>Collections</h2>
+            <h2>Active Group Deals</h2>
+            <p className="md:h5">Join a group and save big on premium food!</p>
           </div>
-          <Suspense fallback={<SkeletonCategory />}>
-            <ShowCollections />
+          <Suspense fallback={<div className="text-center">Loading deals...</div>}>
+            <ShowDeals />
           </Suspense>
+          <div className="text-center mt-8">
+            <a href="/deals" className="btn btn-primary">
+              Voir tous les deals
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Featured Products section  */}
-      <section>
-        <div className="container">
-          <div className="text-center mb-6 md:mb-14">
-            <h2 className="mb-2">Featured Products</h2>
-            <p className="md:h5">Explore Today's Featured Picks!</p>
-          </div>
-          <Suspense fallback={<SkeletonFeaturedProducts />}>
-            <ShowFeaturedProducts />
-          </Suspense>
-        </div>
-      </section>
+      {/* Delivery Steps Section */}
+      <DeliverySteps />
 
+    
+      <AboutSection />
+
+  {/*
+      <ShopsAndDistinctions />
+*/}
       <CallToAction data={callToAction} />
     </>
   );

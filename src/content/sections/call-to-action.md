@@ -1,11 +1,11 @@
 ---
 enable: true
-title: "Curved Collection for Your Bedroom Get 25% Off"
-sub_title: "Deal of the Week"
-image: "/images/call-to-action.png"
-description: "Subscribe our Newsletter and get all latest information and offers"
+title: "Téléchargez l'application mobile"
+sub_title: "Commandez en 3 étapes simples"
+image: "/images/call-to-action.jpeg"
+description: "Commandez maintenant avec votre téléphone (iOS ou Android) en trois étapes simples : Ajouter, Panier, Envoyer."
 button:
   enable: true
-  label: "Shop Now"
-  link: "/products"
+  label: "Télécharger l'app"
+  link: "#download-app"
 ---

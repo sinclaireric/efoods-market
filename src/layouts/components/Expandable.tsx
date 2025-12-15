@@ -14,7 +14,7 @@ const Expandable = ({ faqs }: { faqs: Faq[] }) => {
           className={`accordion ${activeTab === index && "active"}`}
         >
           <button
-            className="accordion-header"
+            className="accordion-header px-6"
             onClick={() => {
               activeTab === index ? setActiveTab(null) : setActiveTab(index);
             }}
@@ -33,7 +33,7 @@ const Expandable = ({ faqs }: { faqs: Faq[] }) => {
               ></path>
             </svg>
           </button>
-          <div className="accordion-content">{faq.content}</div>
+          <div className="accordion-content px-6">{faq.content}</div>
         </div>
       ))}
     </>

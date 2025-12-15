@@ -64,15 +64,15 @@ const SearchBar = () => {
   return (
     <form
       onSubmit={onSubmit}
-      className={`border border-border dark:border-darkmode-border rounded-full flex bg-light/90 dark:bg-dark/10 pl-4 relative`}
+      className={`border-b border-border dark:border-darkmode-border flex dark:bg-transparent pl-2 relative`}
     >
       <input
         id="searchInput"
-        className="bg-transparent border-none search-input focus:ring-transparent p-2 w-full"
+        className="bg-transparent border-none search-input focus:ring-transparent py-2 px-2 w-full"
         key={searchParams?.get("q")}
         type="search"
         name="search"
-        placeholder="Search for products"
+        placeholder="Trouvez un produit"
         autoComplete="off"
         value={inputValue}
         onChange={handleChange}
@@ -80,13 +80,13 @@ const SearchBar = () => {
       {inputValue && (
         <button
           type="button"
-          className="p-2 m-1 rounded-full"
+          className="p-2 text-gray-600 hover:text-gray-800"
           onClick={handleClear}
         >
           <IoClose size={20} />
         </button>
       )}
-      <button className="search-icon p-2 m-1 rounded-full">
+      <button className="search-icon p-2 text-black dark:text-white">
         <IoSearch size={20} />
       </button>
     </form>

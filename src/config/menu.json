@@ -34,12 +34,12 @@
   ],
   "footer": [
     {
-      "name": "About",
+      "name": "À propos",
       "url": "/about"
     },
     {
-      "name": "Products",
-      "url": "/products"
+      "name": "Deals",
+      "url": "/deals"
     },
     {
       "name": "Contact",
@@ -48,12 +48,84 @@
   ],
   "footerCopyright": [
     {
-      "name": "Privacy & Policy",
-      "url": "/privacy-policy"
+      "name": "Confidentialité",
+      "url": "/confidentialite"
     },
     {
-      "name": "Terms of Service",
-      "url": "/terms-services"
+      "name": "Conditions d'utilisation",
+      "url": "/conditions"
+    },
+    {
+      "name": "Remboursements",
+      "url": "/remboursements"
+    }
+  ],
+  "footerColumns": [
+    {
+      "title": "",
+      "links": [
+        {
+          "name": "Qui sommes-nous",
+          "url": "/about"
+        },
+        {
+          "name": "Comment ça marche",
+          "url": "/how-it-works"
+        },
+        {
+          "name": "L'achat groupé",
+          "url": "/achat-groupe"
+        },
+        {
+          "name": "FAQ",
+          "url": "/faqs"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "links": [
+        {
+          "name": "Tous les deals",
+          "url": "/deals"
+        },
+        {
+          "name": "Catégories",
+          "url": "/categories"
+        },
+        {
+          "name": "Paiement et Livraison",
+          "url": "/paiements"
+        }
+       
+      ]
+    },
+    {
+      "title": "",
+      "links": [
+    
+        {
+          "name": "Conditions d'utilisation",
+          "url": "/conditions"
+        },
+           {
+          "name": "Mentions légales",
+          "url": "/mentions-legales"
+        },
+        {
+          "name": "Remboursements",
+          "url": "/remboursements"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "links": [
+        {
+          "name": "Nous contacter",
+          "url": "/contact"
+        }
+      ]
     }
   ]
 }

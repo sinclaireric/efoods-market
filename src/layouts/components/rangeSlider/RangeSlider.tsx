@@ -12,10 +12,11 @@ const RangeSlider = ({
   maxPriceData: { amount: string; currencyCode: string };
 }) => {
   const { currencyCode, currencySymbol } = config.shopify;
-  const maxAmount = parseInt(maxPriceData?.amount);
+  const maxAmount = parseInt(maxPriceData?.amount) || 100000;
 
   const [minValue, setMinValue] = useState(0);
   const [maxValue, setMaxValue] = useState(maxAmount);
+  const [isDragging, setIsDragging] = useState(false);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -65,55 +66,69 @@ const RangeSlider = ({
     maxThumbRef.current.style.left = `${maxPercent}%`;
   };
 
-  const handleMouseDown = (thumb: "min" | "max") => (e: React.MouseEvent) => {
+  const handleStart = (thumb: "min" | "max") => (e: React.MouseEvent | React.TouchEvent) => {
     e.preventDefault();
+    setIsDragging(true);
 
-    const startX = e.clientX;
     const rangeRect = rangeRef.current?.getBoundingClientRect();
     if (!rangeRect) return;
 
     const rangeWidth = rangeRect.width;
-    const initialMinVal = minValue;
-    const initialMaxVal = maxValue;
+    const rangeLeft = rangeRect.left;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      const dx = e.clientX - startX;
-      const dPercent = (dx / rangeWidth) * 100;
+    const getClientX = (event: MouseEvent | TouchEvent) => {
+      if ('touches' in event) {
+        return event.touches[0].clientX;
+      }
+      return event.clientX;
+    };
+
+    const handleMove = (event: MouseEvent | TouchEvent) => {
+      const clientX = getClientX(event);
+      const offsetX = clientX - rangeLeft;
+      const percent = Math.max(0, Math.min(100, (offsetX / rangeWidth) * 100));
+      const newValue = Math.round((percent / 100) * maxAmount);
 
       if (thumb === "min") {
-        const newPercent = (initialMinVal / maxAmount) * 100 + dPercent;
-        const newValue = Math.max(
-          0,
-          Math.min(maxValue - 1, Math.round((newPercent * maxAmount) / 100)),
-        );
-        setMinValue(newValue);
+        const cappedValue = Math.max(0, Math.min(maxValue - 100, newValue));
+        setMinValue(cappedValue);
       } else {
-        const newPercent = (initialMaxVal / maxAmount) * 100 + dPercent;
-        const newValue = Math.max(
-          minValue + 1,
-          Math.min(maxAmount, Math.round((newPercent * maxAmount) / 100)),
-        );
-        setMaxValue(newValue);
+        const cappedValue = Math.max(minValue + 100, Math.min(maxAmount, newValue));
+        setMaxValue(cappedValue);
       }
     };
 
-    const handleMouseUp = () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseup", handleMouseUp);
+    const handleEnd = () => {
+      setIsDragging(false);
+      document.removeEventListener("mousemove", handleMove);
+      document.removeEventListener("mouseup", handleEnd);
+      document.removeEventListener("touchmove", handleMove);
+      document.removeEventListener("touchend", handleEnd);
     };
 
-    document.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseup", handleMouseUp);
+    document.addEventListener("mousemove", handleMove);
+    document.addEventListener("mouseup", handleEnd);
+    document.addEventListener("touchmove", handleMove);
+    document.addEventListener("touchend", handleEnd);
   };
 
   function priceChange(minValue: number, maxValue: number) {
     const newParams = new URLSearchParams(searchParams.toString());
 
     // Update or add "minPrice" and "maxPrice" parameters
-    newParams.set("minPrice", minValue.toString());
-    newParams.set("maxPrice", maxValue.toString());
+    if (minValue > 0) {
+      newParams.set("minPrice", minValue.toString());
+    } else {
+      newParams.delete("minPrice");
+    }
+    
+    if (maxValue < maxAmount) {
+      newParams.set("maxPrice", maxValue.toString());
+    } else {
+      newParams.delete("maxPrice");
+    }
 
-    router.push(createUrl("/products", newParams), { scroll: false });
+    router.push(createUrl("/deals", newParams), { scroll: false });
   }
 
   const showSubmitButton =
@@ -123,14 +138,12 @@ const RangeSlider = ({
 
   return (
     <div className="range-slider-container">
-      <div className="flex justify-between">
-        <p>
-          {currencySymbol}
-          {minValue} {maxPriceData?.currencyCode || currencyCode}
+      <div className="flex justify-between text-sm font-semibold mb-2">
+        <p className="text-gray-700 dark:text-gray-300">
+          {minValue.toLocaleString()} {currencySymbol}
         </p>
-        <p>
-          {currencySymbol}
-          {maxValue} {maxPriceData?.currencyCode || currencyCode}
+        <p className="text-gray-700 dark:text-gray-300">
+          {maxValue.toLocaleString()} {currencySymbol}
         </p>
       </div>
 
@@ -140,25 +153,55 @@ const RangeSlider = ({
         <div
           className="slider-thumb thumb-min"
           ref={minThumbRef}
-          onMouseDown={handleMouseDown("min")}
+          onMouseDown={handleStart("min")}
+          onTouchStart={handleStart("min")}
+          role="slider"
+          aria-valuemin={0}
+          aria-valuemax={maxAmount}
+          aria-valuenow={minValue}
+          tabIndex={0}
         ></div>
         <div
           className="slider-thumb thumb-max"
           ref={maxThumbRef}
-          onMouseDown={handleMouseDown("max")}
+          onMouseDown={handleStart("max")}
+          onTouchStart={handleStart("max")}
+          role="slider"
+          aria-valuemin={0}
+          aria-valuemax={maxAmount}
+          aria-valuenow={maxValue}
+          tabIndex={0}
         ></div>
       </div>
 
-      {showSubmitButton && (
-        <button
-          className="btn btn-sm btn-primary w-full mb-4"
-          onClick={() => {
-            priceChange(minValue, maxValue);
-          }}
-        >
-          Submit
-        </button>
-      )}
+      <div className="flex gap-2 mt-4">
+        {showSubmitButton && (
+          <>
+            <button
+              className="btn btn-sm btn-primary flex-1"
+              onClick={() => {
+                priceChange(minValue, maxValue);
+              }}
+            >
+              Filtrer
+            </button>
+            <button
+              className="btn btn-sm btn-outline-primary"
+              onClick={() => {
+                setMinValue(0);
+                setMaxValue(maxAmount);
+                const newParams = new URLSearchParams(searchParams.toString());
+                newParams.delete("minPrice");
+                newParams.delete("maxPrice");
+                router.push(createUrl("/deals", newParams), { scroll: false });
+              }}
+              title="Réinitialiser les filtres de prix"
+            >
+              ✕
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 };

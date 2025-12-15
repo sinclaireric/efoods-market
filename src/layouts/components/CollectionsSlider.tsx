@@ -1,6 +1,7 @@
 "use client";
 
 import ImageFallback from "@/helpers/ImageFallback";
+import { Product } from "@/lib/shopify/types";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -14,22 +15,26 @@ import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import LoadingCategory from "./loadings/skeleton/SkeletonCategory";
 
-const CollectionsSlider = ({ collections }: { collections: any }) => {
+const CollectionsSlider = ({ products }: { products: Product[] }) => {
   const [_, setInit] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const [collectionsData, setCollectionsData] = useState([]);
-  const [loadingCollectionsData, setLoadingCollectionsData] = useState(true);
+  const [productsData, setProductsData] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
   useEffect(() => {
-    setCollectionsData(collections);
-    setLoadingCollectionsData(false);
-  }, [collections]);
+    setProductsData(products);
+    setLoading(false);
+  }, [products]);
 
-  if (loadingCollectionsData) {
+  if (loading) {
     return <LoadingCategory />;
+  }
+
+  if (!productsData || productsData.length === 0) {
+    return null;
   }
 
   return (
@@ -64,30 +69,36 @@ const CollectionsSlider = ({ collections }: { collections: any }) => {
         //trigger a re-render by updating the state on swiper initialization
         onInit={() => setInit(true)}
       >
-        {collectionsData?.map((item: any) => {
-          const { title, handle, image, path, products } = item;
+        {productsData.map((item: Product) => {
+          const image = item.featuredImage || item.images?.[0];
           return (
-            <SwiperSlide key={handle}>
-              <div className="text-center relative">
-                <img
-                  src={image?.url}
-                  width={424}
-                  height={306}
-                  alt={title}
-                  className="h-[150px] md:h-[250px] lg:h-[306px] object-cover rounded-md"
-                />
+            <SwiperSlide key={item.handle}>
+              <div className="text-center relative group">
+                {image && (
+                  <div className="overflow-hidden rounded-md">
+                    <img
+                      src={image.url}
+                      width={424}
+                      height={306}
+                      alt={item.title}
+                      className="h-[150px] md:h-[250px] lg:h-[306px] object-cover w-full transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                )}
                 <div className="py-6">
                   <h3 className="mb-2 font-medium h4">
                     <Link
                       className="after:absolute after:inset-0"
-                      href={`/products?c=${handle}`}
+                      href={`/products/${item.handle}`}
                     >
-                      {title}
+                      {item.title}
                     </Link>
                   </h3>
-                  <p className="text-text-light dark:text-darkmode-text-light text-xs md:text-xl">
-                    {item.products?.edges.length} items
-                  </p>
+                  {item.priceRange && (
+                    <p className="text-text-light dark:text-darkmode-text-light text-xs md:text-xl">
+                      {item.priceRange.minVariantPrice.amount} {item.priceRange.minVariantPrice.currencyCode}
+                    </p>
+                  )}
                 </div>
               </div>
             </SwiperSlide>

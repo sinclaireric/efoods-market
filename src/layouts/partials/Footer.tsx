@@ -7,6 +7,7 @@ import social from "@/config/social.json";
 import DynamicIcon from "@/helpers/DynamicIcon";
 import { markdownify } from "@/lib/utils/textConverter";
 import Link from "next/link";
+import Image from "next/image";
 
 export interface ISocial {
   name: string;
@@ -18,51 +19,65 @@ const Footer = () => {
   const { copyright } = config.params;
 
   return (
-    <footer className="bg-light dark:bg-darkmode-light">
+    <footer className="bg-white dark:bg-darkmode-light">
       <div className="container">
-        <div className="flex flex-col md:flex-row justify-between items-center py-10 md:pt-20 md:pb-14">
-          <Logo />
+        {/* Download the App Section */}
+       
+        {/* Main Footer Content */}
+        <div className="py-10 md:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            {/* Logo and Description Section */}
+            <div className="lg:col-span-5">
+              <div className="mb-6">
+                <Logo />
+              </div>
+              
+            
+              {/* Social Icons */}
+              <ul className="flex gap-x-4 items-center">
+                {social?.main.map((social: ISocial) => (
+                  <li key={social.name}>
+                    <a
+                      aria-label={social.name}
+                      href={social.link}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="text-gray-600 hover:text-primary dark:text-darkmode-text-light dark:hover:text-primary transition-colors"
+                    >
+                      <span className="sr-only">{social.name}</span>
+                      <DynamicIcon className="inline-block text-xl" icon={social.icon} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <ul className="flex gap-x-4 lg:gap-x-10 my-3">
-            {menu.footer.map((menu) => (
-              <li className="footer-link" key={menu.name}>
-                <Link href={menu.url}>{menu.name}</Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* social share */}
-          <ul className="social-icons social-icons-footer">
-            {social?.main.map((social: ISocial) => (
-              <li key={social.name}>
-                <a
-                  aria-label={social.name}
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                >
-                  <span className="sr-only">{social.name}</span>
-                  <DynamicIcon className="inline-block" icon={social.icon} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="border-t border-border py-5 dark:border-darkmode-border">
-          <div className="flex flex-col md:flex-row gap-y-2 justify-between items-center text-text-light dark:text-darkmode-text-light">
-            <ul className="flex gap-x-4">
-              {menu.footerCopyright.map((menu) => (
-                <li className="footer-link" key={menu.name}>
-                  <Link href={menu.url}>{menu.name}</Link>
-                </li>
-              ))}
-            </ul>
-
-            <p
-              className="text-sm font-light"
-              dangerouslySetInnerHTML={markdownify(copyright)}
-            />
+            {/* Links Columns */}
+            <div className="lg:col-span-7">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                {menu.footerColumns?.map((column, index) => (
+                  <div key={index}>
+                    {column.title && (
+                      <h4 className="font-semibold mb-4 text-gray-900 dark:text-darkmode-text">
+                        {column.title}
+                      </h4>
+                    )}
+                    <ul className="space-y-3">
+                      {column.links.map((link) => (
+                        <li key={link.name}>
+                          <Link 
+                            href={link.url}
+                            className="text-sm text-gray-700 hover:text-primary dark:text-darkmode-text-light dark:hover:text-primary transition-colors"
+                          >
+                            {link.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -9,6 +9,7 @@ import menu from "@/config/menu.json";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { Suspense, useEffect, useState } from "react";
+import { DealCategory } from "@/lib/supabase";
 
 interface IChildNavigationLink {
   name: string;
@@ -76,13 +77,19 @@ const renderMenuItem = (
   );
 };
 
-const Header: React.FC<{ children: any }> = ({ children }) => {
+const Header: React.FC<{ children: any; categories?: DealCategory[] }> = ({ children, categories = [] }) => {
   const [navbarShadow, setNavbarShadow] = useState(false);
-  const { main }: { main: INavigationLink[] } = menu;
   const { navigation_button, settings } = config;
   const pathname = usePathname();
   const [showSidebar, setShowSidebar] = useState(false);
   const [showChildMenu, setShowChildMenu] = useState(false);
+
+  // Map categories to navigation links
+  const main: INavigationLink[] = categories.length > 0 ? categories.map(c => ({
+    name: c.name,
+    url: `/search/${c.slug}`,
+    hasChildren: false
+  })) : menu.main;
 
   useEffect(() => {
     window.scroll(0, 0);
@@ -111,101 +118,29 @@ const Header: React.FC<{ children: any }> = ({ children }) => {
 
   return (
     <header
-      className={`header z-30 ${settings.sticky_header && "sticky top-0"} ${navbarShadow ? "shadow-sm" : "shadow-none"}`}
+      className={`header !py-0 border-b border-border z-30 ${settings.sticky_header && "sticky top-0"} ${navbarShadow ? "shadow-sm" : "shadow-none"}`}
     >
       <nav className="navbar flex-wrap container">
-        <div className="order-1 flex items-center justify-between space-x-7 lg:space-x-14">
-          <Logo />
-
-          <div className="relative z-40 hidden md:block">
-            <label
-              htmlFor="nav-toggle"
-              className="order-3 cursor-pointer flex items-center text-text-dark dark:text-white lg:order-1"
-            >
-              <p className="mr-2 font-medium">Pages</p>
-              <button
-                id="nav-toggle"
-                className="focus:outline-none"
-                onClick={handleToggleSidebar}
-              >
-                {showSidebar ? (
-                  <svg className="h-3 fill-current block" viewBox="0 0 20 20">
-                    <title>Menu Close</title>
-                    <polygon
-                      points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
-                      transform="rotate(45 10 10)"
-                    ></polygon>
-                  </svg>
-                ) : (
-                  <svg className="h-3 fill-current block" viewBox="0 0 20 20">
-                    <title>Menu Open</title>
-                    <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
-                  </svg>
-                )}
-              </button>
-            </label>
-
-            <div
-              className={`fixed top-0 left-0 h-full bg-black opacity-50 w-full ${showSidebar ? "block" : "hidden"}`}
-              onClick={handleToggleSidebar}
-            ></div>
-
-            <div
-              className={`fixed top-0 left-0 h-full bg-white dark:bg-darkmode-body overflow-y-auto w-full md:w-96 p-9 ${showSidebar ? "transition-transform transform translate-x-0" : "transition-transform transform -translate-x-full"}`}
-            >
-              <div className="flex justify-between items-center mb-14">
-                <Logo />
-
-                <button onClick={handleToggleSidebar} className="p-2">
-                  <svg className="h-5 fill-current block" viewBox="0 0 20 20">
-                    <title>Menu Close</title>
-                    <polygon
-                      points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
-                      transform="rotate(45 10 10)"
-                    ></polygon>
-                  </svg>
-                </button>
-              </div>
-              <ul>
-                {main.map((menu, i) => (
-                  <React.Fragment key={`menu-${i}`}>
-                    {renderMenuItem(
-                      menu,
-                      pathname,
-                      handleToggleChildMenu,
-                      showChildMenu,
-                    )}
-                  </React.Fragment>
-                ))}
-                {navigation_button.enable && (
-                  <li className="mt-4 inline-block lg:hidden mr-4 md:mr-6">
-                    <Link
-                      className="btn btn-outline-primary btn-sm"
-                      href={navigation_button.link}
-                    >
-                      {navigation_button.label}
-                    </Link>
-                  </li>
-                )}
-              </ul>
-            </div>
+        {/* Logo à gauche */}
+        <div className="order-1 flex items-center lg:w-[15%] xl:w-[15%]">
+          <div className="scale-50 origin-left">
+            <Logo />
           </div>
         </div>
 
-        <div className="max-lg:mt-4 w-full lg:w-[45%] xl:w-[60%] lg:order-2 order-3">
-          {settings.search && (
+        {/* Actions à droite */}
+        <div className="order-2 lg:order-2 lg:w-[85%] xl:w-[85%] lg:space-x-4 ml-auto flex items-center justify-end">
+
+     {/*      {settings.search && (
             <Suspense>
               <SearchBar />
             </Suspense>
-          )}
-        </div>
+          )} */}
 
-        <div className="order-2 lg:order-3 ml-auto flex items-center lg:ml-0">
-          <ThemeSwitcher className="mr-4 md:mr-6" />
           <Suspense fallback={children[0]}>{children[1]}</Suspense>
 
           {settings.account && (
-            <div className="ml-4 md:ml-6">
+            <div className="ml-4 lg:ml-0">
               <NavUser />
             </div>
           )}
@@ -258,7 +193,7 @@ const Header: React.FC<{ children: any }> = ({ children }) => {
                   </svg>
                 </button>
               </div>
-              <ul>
+              <ul className="flex flex-col lg:flex-row lg:items-center lg:space-x-6">
                 {main.map((menu, i) => (
                   <React.Fragment key={`menu-${i}`}>
                     {renderMenuItem(

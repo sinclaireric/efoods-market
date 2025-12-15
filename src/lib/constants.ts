@@ -1,39 +1,33 @@
 export type SortFilterItem = {
   title: string;
-  slug: string | null;
+  slug: string;
   sortKey: "RELEVANCE" | "BEST_SELLING" | "CREATED_AT" | "PRICE";
   reverse: boolean;
 };
 
 export const defaultSort: SortFilterItem = {
-  title: "Relevance",
-  slug: null,
-  sortKey: "CREATED_AT",
+  title: "Populaire",
+  slug: "popular",
+  sortKey: "BEST_SELLING",
   reverse: false,
 };
 
 export const sorting: SortFilterItem[] = [
   defaultSort,
   {
-    title: "Trending",
-    slug: "trending-desc",
-    sortKey: "BEST_SELLING",
-    reverse: false,
-  }, // asc
-  {
-    title: "Latest arrivals",
+    title: "Plus récents",
     slug: "latest-desc",
     sortKey: "CREATED_AT",
     reverse: true,
   },
   {
-    title: "Price: Low to high",
+    title: "Prix : Croissant",
     slug: "price-asc",
     sortKey: "PRICE",
     reverse: false,
-  }, // asc
+  },
   {
-    title: "Price: High to low",
+    title: "Prix : Décroissant",
     slug: "price-desc",
     sortKey: "PRICE",
     reverse: true,

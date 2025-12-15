@@ -25,11 +25,17 @@ export async function addItem(
   if (!cartId || !cart) {
     cart = await createCart();
     cartId = cart.id;
-    (await cookies()).set("cartId", cartId);
+    if (cartId) {
+      (await cookies()).set("cartId", cartId);
+    }
   }
 
   if (!selectedVariantId) {
     return "Missing product variant ID";
+  }
+
+  if (!cartId) {
+    return "Missing cart ID";
   }
 
   try {

@@ -4,13 +4,16 @@ import config from "@/config/config.json";
 import theme from "@/config/theme.json";
 import Announcement from "@/helpers/Announcement";
 import TwSizeIndicator from "@/helpers/TwSizeIndicator";
+import CategoryNavBar from "@/partials/CategoryNavBar";
 import Footer from "@/partials/Footer";
 import Header from "@/partials/Header";
 import Providers from "@/partials/Providers";
 import "@/styles/main.css";
 import { GoogleTagManager } from "@next/third-parties/google";
 
-export default function RootLayout({
+import { getDealCategories } from "@/lib/supabase";
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -18,6 +21,8 @@ export default function RootLayout({
   // import google font css
   const pf = theme.fonts.font_family.primary;
   const sf = theme.fonts.font_family.secondary;
+
+  const categories = await getDealCategories();
 
   return (
     <html suppressHydrationWarning={true} lang="en">
@@ -66,10 +71,11 @@ export default function RootLayout({
         <TwSizeIndicator />
         <Providers>
           <Announcement />
-          <Header>
+          <Header categories={categories}>
             <OpenCart />
             <Cart />
           </Header>
+          <CategoryNavBar />
           <main>{children}</main>
           <Footer />
         </Providers>
